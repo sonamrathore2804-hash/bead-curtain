@@ -1,0 +1,335 @@
+:root {
+  --cream: #FAF7F2;
+  --off-white: #F5F0E8;
+  --charcoal: #1A1816;
+  --charcoal-soft: #212121;
+  --burnt-orange: #C4622D;
+  --ember: #EB4604;
+  --ink: #2b2622;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--cream);
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  transform: scaleX(-1);
+  background: var(--off-white);
+}
+
+#video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#curtain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#overlay-ui {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+#title-block {
+  margin-top: 6vh;
+  text-align: center;
+  transition: opacity 1.2s ease;
+}
+
+#title {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  color: var(--charcoal);
+  margin: 0;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 24px rgba(250, 247, 242, 0.6);
+}
+
+#subtitle {
+  margin: 0.4em 0 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--charcoal-soft);
+  opacity: 0.75;
+  text-shadow: 0 1px 18px rgba(250, 247, 242, 0.6);
+}
+
+#title-block.faded {
+  opacity: 0;
+}
+
+#status {
+  position: fixed;
+  bottom: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  background: rgba(250, 247, 242, 0.72);
+  padding: 0.5em 1.1em;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  text-transform: lowercase;
+  pointer-events: none;
+}
+
+#status.visible {
+  opacity: 1;
+}
+
+#mute-toggle {
+  position: fixed;
+  top: 5vh;
+  right: 5vw;
+  pointer-events: auto;
+  background: rgba(250, 247, 242, 0.72);
+  border: 1px solid rgba(26, 24, 22, 0.15);
+  color: var(--charcoal);
+  border-radius: 999px;
+  padding: 0.55em 1.1em;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+  text-transform: lowercase;
+}
+
+#mute-toggle:hover {
+  background: rgba(250, 247, 242, 0.92);
+}
+
+#mute-toggle .icon {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+#settings-toggle {
+  position: fixed;
+  top: 5vh;
+  right: calc(5vw + 8.5em);
+  pointer-events: auto;
+  background: rgba(250, 247, 242, 0.72);
+  border: 1px solid rgba(26, 24, 22, 0.15);
+  color: var(--charcoal);
+  border-radius: 999px;
+  width: 2.6em;
+  height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+
+#settings-toggle:hover {
+  background: rgba(250, 247, 242, 0.92);
+}
+
+#settings-panel {
+  position: fixed;
+  top: calc(5vh + 3.6em);
+  right: 5vw;
+  pointer-events: auto;
+  background: rgba(250, 247, 242, 0.94);
+  border: 1px solid rgba(26, 24, 22, 0.12);
+  border-radius: 16px;
+  padding: 1.2em 1.4em;
+  width: 250px;
+  max-height: 78vh;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  gap: 0.8em;
+  backdrop-filter: blur(6px);
+}
+
+#settings-panel.open {
+  display: flex;
+}
+
+.settings-heading {
+  margin: 0.4em 0 -0.2em;
+  font-family: 'Instrument Serif', 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--charcoal);
+  opacity: 0.9;
+}
+
+.settings-heading:first-child {
+  margin-top: 0;
+}
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.setting-row-inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.setting-row label {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  color: var(--charcoal-soft);
+  opacity: 0.85;
+}
+
+.setting-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--ember);
+  cursor: pointer;
+}
+
+.setting-row input[type="color"] {
+  width: 2.2em;
+  height: 1.6em;
+  padding: 0;
+  border: 1px solid rgba(26, 24, 22, 0.2);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.setting-row select {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  text-transform: lowercase;
+  color: var(--charcoal);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(26, 24, 22, 0.18);
+  border-radius: 8px;
+  padding: 0.4em 0.5em;
+  cursor: pointer;
+}
+
+#permission-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  pointer-events: auto;
+  z-index: 20;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#permission-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#permission-card {
+  max-width: 420px;
+  text-align: center;
+  padding: 2.5em 2em;
+}
+
+#permission-card h2 {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.2rem;
+  margin: 0 0 0.5em;
+  color: var(--charcoal);
+}
+
+#permission-copy {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--charcoal-soft);
+  opacity: 0.85;
+  margin: 0 0 1.8em;
+}
+
+#start-button {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  background: var(--charcoal);
+  color: var(--cream);
+  border: none;
+  padding: 0.85em 2.2em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#start-button:hover {
+  background: var(--ember);
+}
+
+#start-button:active {
+  transform: scale(0.97);
+}
+
+#error-copy {
+  margin-top: 1.4em;
+  font-size: 0.85rem;
+  color: var(--burnt-orange);
+  line-height: 1.5;
+  min-height: 1em;
+}
+
+@media (max-width: 640px) {
+  #title-block {
+    margin-top: 4vh;
+  }
+  #subtitle {
+    font-size: 0.82rem;
+    padding: 0 1.5em;
+  }
+}
